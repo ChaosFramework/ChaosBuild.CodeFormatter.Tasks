@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import
+    Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props"
+    Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')"
+    />
+
+  <!-- Project Metadata -->
+  <PropertyGroup>
+    <AssemblyName>ChaosBuild.CodeFormatter.Tasks</AssemblyName>
+    <RootNamespace>ChaosBuild.CodeFormatter.Tasks</RootNamespace>
+    <ProjectGuid>{1681F1FC-7484-4CEB-A96D-D980B8A34537}</ProjectGuid>
+  </PropertyGroup>
+
+  <!-- Properties -->
+  <Import Project="../../ChaosPresets/ChaosPresets.Targets/Properties/Library.targets" />
+  <Import Project="../../ChaosPresets/ChaosPresets.Targets/Paths/Output/bin.targets" />
+  <PropertyGroup>
+    <DocumentationFile>$(ProjectDir)$(OutputPath)$(AssemblyName).xml</DocumentationFile>
+  </PropertyGroup>
+
+  <!-- Configuration and Platform -->
+  <Import Project="../../ChaosPresets/ChaosPresets.Targets/Configurations.targets" />
+
+  <!-- References -->
+  <ItemGroup>
+    <Reference Include="System" />
+
+    <Reference Include="Microsoft.Build.Framework, Version=14.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Microsoft.Build.Framework.14.3.0\lib\net45\Microsoft.Build.Framework.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.Build.Utilities.Core, Version=14.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Microsoft.Build.Utilities.Core.14.3.0\lib\net45\Microsoft.Build.Utilities.Core.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+
+    <ProjectReference Include="..\ChaosBuild.CodeFormatter\ChaosBuild.CodeFormatter.csproj">
+      <Project>{01e81019-4cbd-41f4-a5c4-3227c85dcb60}</Project>
+      <Name>ChaosBuild.CodeFormatter</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\ChaosBuild.Solution\ChaosBuild.Solution.csproj">
+      <Project>{d68a73b8-28be-42cd-908f-fcf2fe674912}</Project>
+      <Name>ChaosBuild.Solution</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\ChaosBuild.Util\ChaosBuild.Util.csproj">
+      <Project>{88e46758-7074-48c2-807a-5f36796b6bae}</Project>
+      <Name>ChaosBuild.Util</Name>
+    </ProjectReference>
+  </ItemGroup>
+
+  <!-- Analyzers -->
+  <Import Project="../../L1 - ChaosAnalyzers/ChaosAnalyzers.CleanCode/targets/Include.targets" />
+
+  <!-- Included Files -->
+  <ItemGroup>
+    <Compile Include="source\**\*.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <None Include="packages.config" />
+  </ItemGroup>
+
+  <!-- Default Targets for Building CSharp Projects -->
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
