@@ -50,7 +50,7 @@
   </ItemGroup>
 
   <!-- Analyzers -->
-  <Import Project="../../L1 - ChaosAnalyzers/ChaosAnalyzers.CleanCode/targets/Include.targets" />
+  <Import Project="../../L1 - ChaosAnalyzers/ChaosAnalyzers.CleanCode/export/Include.targets" />
 
   <!-- Included Files -->
   <ItemGroup>
