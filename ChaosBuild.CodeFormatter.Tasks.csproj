@@ -50,13 +50,14 @@
   </ItemGroup>
 
   <!-- Analyzers -->
-  <Import Project="../../L1 - ChaosAnalyzers/ChaosAnalyzers.CleanCode/export/Include.targets" />
+  <Import Project="targets/Analyzers.targets" />
 
   <!-- Included Files -->
   <ItemGroup>
     <Compile Include="source\**\*.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <None Include="packages.config" />
+    <None Include="targets\**\*.targets" />
   </ItemGroup>
 
   <!-- Default Targets for Building CSharp Projects -->
