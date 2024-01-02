@@ -23,6 +23,7 @@
   <Import Project="submodules/ChaosPresets.Targets/Configurations.targets" />
 
   <!-- References -->
+  <Import Project="targets/ProjectReferences.targets" />
   <ItemGroup>
     <Reference Include="System" />
 
@@ -34,19 +35,6 @@
       <HintPath>$(SolutionDir)\packages\Microsoft.Build.Utilities.Core.14.3.0\lib\net45\Microsoft.Build.Utilities.Core.dll</HintPath>
       <Private>True</Private>
     </Reference>
-
-    <ProjectReference Include="..\ChaosBuild.CodeFormatter\ChaosBuild.CodeFormatter.csproj">
-      <Project>{01e81019-4cbd-41f4-a5c4-3227c85dcb60}</Project>
-      <Name>ChaosBuild.CodeFormatter</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\ChaosBuild.Solution\ChaosBuild.Solution.csproj">
-      <Project>{d68a73b8-28be-42cd-908f-fcf2fe674912}</Project>
-      <Name>ChaosBuild.Solution</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\ChaosBuild.Util\ChaosBuild.Util.csproj">
-      <Project>{88e46758-7074-48c2-807a-5f36796b6bae}</Project>
-      <Name>ChaosBuild.Util</Name>
-    </ProjectReference>
   </ItemGroup>
 
   <!-- Analyzers -->
