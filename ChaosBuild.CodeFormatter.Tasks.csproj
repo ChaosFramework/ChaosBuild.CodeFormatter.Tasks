@@ -13,14 +13,14 @@
   </PropertyGroup>
 
   <!-- Properties -->
-  <Import Project="../../ChaosPresets/ChaosPresets.Targets/Properties/Library.targets" />
-  <Import Project="../../ChaosPresets/ChaosPresets.Targets/Paths/Output/bin.targets" />
+  <Import Project="submodules/ChaosPresets.Targets/Properties/Library.targets" />
+  <Import Project="submodules/ChaosPresets.Targets/Paths/Output/bin.targets" />
   <PropertyGroup>
     <DocumentationFile>$(ProjectDir)$(OutputPath)$(AssemblyName).xml</DocumentationFile>
   </PropertyGroup>
 
   <!-- Configuration and Platform -->
-  <Import Project="../../ChaosPresets/ChaosPresets.Targets/Configurations.targets" />
+  <Import Project="submodules/ChaosPresets.Targets/Configurations.targets" />
 
   <!-- References -->
   <ItemGroup>
