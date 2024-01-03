@@ -26,7 +26,7 @@
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 
   <!-- References -->
-  <Import Project="targets/ProjectReferences.targets" />
+  <Import Project="targets/ProjectReferences/*.targets" />
   <ItemGroup>
     <Reference Include="System" />
 
