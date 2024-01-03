@@ -41,7 +41,7 @@
   </ItemGroup>
 
   <!-- Analyzers -->
-  <Import Project="targets/Analyzers.targets" />
+  <Import Project="targets/Analyzers/*.targets" />
 
   <!-- Included Files -->
   <ItemGroup>
