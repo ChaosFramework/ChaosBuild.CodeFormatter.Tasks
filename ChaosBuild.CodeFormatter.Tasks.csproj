@@ -22,11 +22,13 @@
   <!-- Configuration and Platform -->
   <Import Project="submodules/ChaosPresets.Targets/Configurations.targets" />
 
-  <!-- Default Targets for Building CSharp Projects -->
-  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- Targets necessary for submodule references -->
+  <Import Project="submodules/ChaosPresets.Targets/Paths/References/Submodule.targets" />
 
   <!-- References -->
-  <Import Project="targets/ProjectReferences/*.targets" />
+  <Import Project="submodules/ChaosPresets.References/ProjectReferences/ChaosBuild.CodeFormatter.targets" />
+  <Import Project="submodules/ChaosPresets.References/ProjectReferences/ChaosBuild.Solution.targets" />
+  <Import Project="submodules/ChaosPresets.References/ProjectReferences/ChaosBuild.Util.targets" />
   <ItemGroup>
     <Reference Include="System" />
 
@@ -41,7 +43,7 @@
   </ItemGroup>
 
   <!-- Analyzers -->
-  <Import Project="targets/Analyzers/*.targets" />
+  <Import Project="submodules/ChaosPresets.References/Analyzers/CleanCode.targets" />
 
   <!-- Included Files -->
   <ItemGroup>
@@ -50,4 +52,7 @@
     <None Include="packages.config" />
     <None Include="targets\**\*.targets" />
   </ItemGroup>
+
+  <!-- Default Targets for Building CSharp Projects -->
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
