@@ -13,50 +13,41 @@
   </PropertyGroup>
 
   <!-- Properties -->
-  <Import Project="../../ChaosPresets/ChaosPresets.Targets/Properties/Library.targets" />
-  <Import Project="../../ChaosPresets/ChaosPresets.Targets/Paths/Output/bin.targets" />
+  <Import Project="submodules/ChaosPresets.Targets/Properties/Library.targets" />
+  <Import Project="submodules/ChaosPresets.Targets/Paths/Output/bin.targets" />
   <PropertyGroup>
     <DocumentationFile>$(ProjectDir)$(OutputPath)$(AssemblyName).xml</DocumentationFile>
   </PropertyGroup>
 
   <!-- Configuration and Platform -->
-  <Import Project="../../ChaosPresets/ChaosPresets.Targets/Configurations.targets" />
+  <Import Project="submodules/ChaosPresets.Targets/Configurations.targets" />
 
   <!-- References -->
+  <Import Project="submodules/ChaosPresets.References/ProjectReferences/ChaosBuild.CodeFormatter.targets" />
+  <Import Project="submodules/ChaosPresets.References/ProjectReferences/ChaosBuild.Solution.targets" />
+  <Import Project="submodules/ChaosPresets.References/ProjectReferences/ChaosBuild.Util.targets" />
   <ItemGroup>
     <Reference Include="System" />
 
     <Reference Include="Microsoft.Build.Framework, Version=14.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
-      <HintPath>..\..\packages\Microsoft.Build.Framework.14.3.0\lib\net45\Microsoft.Build.Framework.dll</HintPath>
+      <HintPath>$(SolutionDir)\packages\Microsoft.Build.Framework.14.3.0\lib\net45\Microsoft.Build.Framework.dll</HintPath>
       <Private>True</Private>
     </Reference>
     <Reference Include="Microsoft.Build.Utilities.Core, Version=14.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
-      <HintPath>..\..\packages\Microsoft.Build.Utilities.Core.14.3.0\lib\net45\Microsoft.Build.Utilities.Core.dll</HintPath>
+      <HintPath>$(SolutionDir)\packages\Microsoft.Build.Utilities.Core.14.3.0\lib\net45\Microsoft.Build.Utilities.Core.dll</HintPath>
       <Private>True</Private>
     </Reference>
-
-    <ProjectReference Include="..\ChaosBuild.CodeFormatter\ChaosBuild.CodeFormatter.csproj">
-      <Project>{01e81019-4cbd-41f4-a5c4-3227c85dcb60}</Project>
-      <Name>ChaosBuild.CodeFormatter</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\ChaosBuild.Solution\ChaosBuild.Solution.csproj">
-      <Project>{d68a73b8-28be-42cd-908f-fcf2fe674912}</Project>
-      <Name>ChaosBuild.Solution</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\ChaosBuild.Util\ChaosBuild.Util.csproj">
-      <Project>{88e46758-7074-48c2-807a-5f36796b6bae}</Project>
-      <Name>ChaosBuild.Util</Name>
-    </ProjectReference>
   </ItemGroup>
 
   <!-- Analyzers -->
-  <Import Project="../../L1 - ChaosAnalyzers/ChaosAnalyzers.CleanCode/targets/Include.targets" />
+  <Import Project="submodules/ChaosPresets.References/Analyzers/CleanCode.targets" />
 
   <!-- Included Files -->
   <ItemGroup>
     <Compile Include="source\**\*.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <None Include="packages.config" />
+    <None Include="targets\**\*.targets" />
   </ItemGroup>
 
   <!-- Default Targets for Building CSharp Projects -->
