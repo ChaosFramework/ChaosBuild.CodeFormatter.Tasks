@@ -22,9 +22,6 @@
   <!-- Configuration and Platform -->
   <Import Project="submodules/ChaosPresets.Targets/Configurations.targets" />
 
-  <!-- Targets necessary for submodule references -->
-  <Import Project="submodules/ChaosPresets.Targets/Paths/References/Submodule.targets" />
-
   <!-- References -->
   <Import Project="submodules/ChaosPresets.References/ProjectReferences/ChaosBuild.CodeFormatter.targets" />
   <Import Project="submodules/ChaosPresets.References/ProjectReferences/ChaosBuild.Solution.targets" />
