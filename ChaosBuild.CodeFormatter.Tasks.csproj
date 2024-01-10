@@ -40,7 +40,7 @@
   </ItemGroup>
 
   <!-- Analyzers -->
-  <Import Project="submodules/ChaosPresets.References/Analyzers/CleanCode.targets" />
+  <Import Project="submodules/ChaosPresets.References/Analyzers/ChaosAnalyzers.CleanCode.targets" />
 
   <!-- Included Files -->
   <ItemGroup>
