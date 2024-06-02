@@ -19,14 +19,8 @@
   <Import Project="submodules/ChaosPresets.References/ProjectReferences/ChaosBuild.CodeFormatter.targets" />
   <Import Project="submodules/ChaosPresets.References/ProjectReferences/ChaosBuild.Solution.targets" />
   <Import Project="submodules/ChaosPresets.References/ProjectReferences/ChaosBuild.Util.targets" />
-  <ItemGroup>
-    <Reference Include="System" />
-  </ItemGroup>
 
   <!-- Analyzers -->
-  <PropertyGroup>
-    <ChaosAnalyzers_CleanCode_Analyzer_TF>net4.5</ChaosAnalyzers_CleanCode_Analyzer_TF>
-  </PropertyGroup>
   <Import Project="submodules/ChaosPresets.References/Analyzers/ChaosAnalyzers.CleanCode.targets" />
 
 </Project>

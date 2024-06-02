@@ -7,9 +7,11 @@
 
   <PropertyGroup>
     <ProjectStyle>VS</ProjectStyle>
+    <ChaosAnalyzers_CleanCode_Analyzer_TF>net4.5</ChaosAnalyzers_CleanCode_Analyzer_TF>
   </PropertyGroup>
 
-  <Import Project="Directory.Build.props" />
+  <Import Project="submodules/ChaosPresets.Targets/Frameworks/net4.5.2.targets" />
+  <Import Project="submodules/ChaosPresets.Targets/Paths/Output/bin.targets" />
   <Import Project="ChaosBuild.CodeFormatter.Tasks.props" />
 
   <!-- Included Files -->
@@ -22,6 +24,7 @@
 
   <!-- References -->
   <ItemGroup>
+    <Reference Include="System" />
     <Reference Include="Microsoft.Build.Framework, Version=14.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
       <HintPath>$(SolutionDir)\packages\Microsoft.Build.Framework.14.3.0\lib\net45\Microsoft.Build.Framework.dll</HintPath>
       <Private>True</Private>
