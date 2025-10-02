@@ -3,6 +3,7 @@ using Microsoft.Build.Framework;
 using Microsoft.Build.Utilities;
 using System.IO;
 using SysCol = System.Collections.Generic;
+using Rex = System.Text.RegularExpressions;
 
 namespace ChaosBuild.CodeFormatter.Tasks
 {
@@ -11,10 +12,12 @@ namespace ChaosBuild.CodeFormatter.Tasks
     {
         const string GIT_CMD = "git";
 
-        const string GIT_ARG_GET_TRACKED_CHANGES = "diff --name-only HEAD";
-        const string GIT_ARG_GET_UNTRACKED_CHANGES = "ls-files --others --exclude-standard";
+        const string GIT_ARG_GET_TRACKED_CHANGES = "diff -z --name-only HEAD";
+        const string GIT_ARG_GET_UNTRACKED_CHANGES = "ls-files -z --others --exclude-standard";
 
         const string GIT_ARG_GET_REPOSITORY_ROOT = "rev-parse --show-toplevel";
+
+        static readonly Rex.Regex NULL_REGEX = new Rex.Regex("\\0");
 
         /// <summary> Retrieve a list of files that have uncommited changes and are not exluded by .gitignore. </summary>
         /// <param name="log"> A <see cref="TaskLoggingHelper"/> used to log output and errors. </param>
@@ -35,7 +38,7 @@ namespace ChaosBuild.CodeFormatter.Tasks
         {
             log.LogMessage(MessageImportance.High, $"  Running '{GIT_CMD} {GIT_ARG_GET_TRACKED_CHANGES}'");
             ProcessHelper pTracked = new ProcessHelper(GIT_CMD, GIT_ARG_GET_TRACKED_CHANGES, repositoryRootDir.FullName);
-            ProcessHelper.Result resultTracked = pTracked.Run();
+            ProcessHelper.Result resultTracked = pTracked.Run().Transform(NullToNewLine);
             LogProcessOutput(log, resultTracked);
             if (resultTracked.exitCode != 0)
             {
@@ -45,7 +48,7 @@ namespace ChaosBuild.CodeFormatter.Tasks
 
             log.LogMessage(MessageImportance.High, $"  Running '{GIT_CMD} {GIT_ARG_GET_UNTRACKED_CHANGES}'");
             ProcessHelper pUntracked = new ProcessHelper(GIT_CMD, GIT_ARG_GET_UNTRACKED_CHANGES, repositoryRootDir.FullName);
-            ProcessHelper.Result resultUntracked = pUntracked.Run();
+            ProcessHelper.Result resultUntracked = pUntracked.Run().Transform(NullToNewLine);
             LogProcessOutput(log, resultUntracked);
             if (resultUntracked.exitCode != 0)
             {
@@ -80,7 +83,7 @@ namespace ChaosBuild.CodeFormatter.Tasks
         {
             log.LogMessage(MessageImportance.High, $"  Running '{GIT_CMD} {GIT_ARG_GET_REPOSITORY_ROOT}'");
             ProcessHelper process = new ProcessHelper(GIT_CMD, GIT_ARG_GET_REPOSITORY_ROOT, currentDir.FullName);
-            ProcessHelper.Result result = process.Run();
+            ProcessHelper.Result result = process.Run().Transform(NullToNewLine);
             LogProcessOutput(log, result);
             if (result.exitCode != 0 || !string.IsNullOrEmpty(result.stdErr))
             {
@@ -110,5 +113,8 @@ namespace ChaosBuild.CodeFormatter.Tasks
                 foreach (string line in result.stdErr.Split('\n'))
                     log.LogMessage(MessageImportance.High, "    [ERR] " + line);
         }
+
+        static string NullToNewLine(string value)
+            => NULL_REGEX.Replace(value, System.Environment.NewLine);
     }
 }
