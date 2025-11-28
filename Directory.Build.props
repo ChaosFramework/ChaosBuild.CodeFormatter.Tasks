@@ -4,5 +4,5 @@
     <TargetFrameworks>netstandard2.0</TargetFrameworks>
   </PropertyGroup>
 
-  <Import Project="$(SolutionDir)submodules/ChaosPresets.Targets/Paths/Output/Common.targets" />
+  <Import Project="$(SolutionDir)submodules/ChaosPresets.Targets/Paths/Output/BuildTasks.targets" />
 </Project>
