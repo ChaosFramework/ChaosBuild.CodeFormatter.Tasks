@@ -31,4 +31,7 @@
     <Compile Include="source/**/*.cs" />
   </ItemGroup>
 
+  <!-- Analyzers -->
+  <Import Project="$(SolutionDir)submodules/ChaosPresets.References/Analyzers/ChaosAnalyzers.CleanCode.targets" />
+
 </Project>
