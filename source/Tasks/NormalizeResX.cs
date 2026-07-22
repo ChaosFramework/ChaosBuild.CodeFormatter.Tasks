@@ -116,35 +116,24 @@ namespace ChaosBuild.CodeFormatter.Tasks.Tasks
                     if (!Directory.Exists(current) && !isResourceFile)
                         return null;
 
-                    if (isResourceFile)
-                    {
-                        IEnumerable<string> entries = Directory.EnumerateFileSystemEntries(current);
-                        string file = entries.SingleOrDefault(
+                    IEnumerable<string> entries = Directory.EnumerateFileSystemEntries(current);
+                    string element = isResourceFile
+                        ? entries.SingleOrDefault(
                             f => File.Exists(f)
                               && string.Equals(Path.GetFileName(f), segments[i], StringComparison.OrdinalIgnoreCase)
-                            );
-
-                        if (file == null)
-                            return null;
-
-                        current = file;
-                    }
-                    else
-                    {
-                        IEnumerable<string> entries = Directory.EnumerateFileSystemEntries(current);
-                        string dir = entries.SingleOrDefault(
+                            )
+                        : entries.SingleOrDefault(
                             d => Directory.Exists(d)
                               && string.Equals(Path.GetFileName(d), segments[i], StringComparison.OrdinalIgnoreCase)
                               );
 
-                        if (dir == null)
-                            return null;
+                    if (element == null)
+                        return null;
 
-                        current = dir;
-                    }
+                    current = element;
                 }
 
-                DirectoryInfo newResXDir = new FileInfo($"{projectDir}{Path.DirectorySeparatorChar}{ResXOut}").Directory;
+                DirectoryInfo newResXDir = new FileInfo(Path.Combine(projectDir.FullName, ResXOut)).Directory;
                 string relativeFixed = RelativeTo(newResXDir, new FileInfo(current));
                 return ToResX(relativeFixed);
             }
