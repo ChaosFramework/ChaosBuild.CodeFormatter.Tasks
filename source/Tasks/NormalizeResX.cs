@@ -45,9 +45,13 @@ namespace ChaosBuild.CodeFormatter.Tasks.Tasks
         [Required]
         public string ResXIn { get; set; }
 
-        /// <summary> The path to the target .resx file, relative to <see cref="ProjectDir"/>. </summary>
-        [Required]
+        /// <summary>
+        ///     The path to the target .resx file, relative to <see cref="ProjectDir"/>.
+        ///     Optional, defaults to <see cref="ResXIn"/>, resulting in in-place edit.
+        /// </summary>
         public string ResXOut { get; set; }
+
+        string actualResXOut => string.IsNullOrEmpty(ResXOut) ? ResXIn : ResXOut;
 
         public override bool Execute()
         {
@@ -65,6 +69,8 @@ namespace ChaosBuild.CodeFormatter.Tasks.Tasks
                 return false;
             }
 
+            FileInfo resXOut = new FileInfo(Path.Combine(projectDir.FullName, actualResXOut));
+
             XDocument doc = XDocument.Load(resXIn.FullName, LoadOptions.PreserveWhitespace);
             foreach (XElement resource in doc.XPathSelectElements("/root/data/value"))
             {
@@ -75,18 +81,17 @@ namespace ChaosBuild.CodeFormatter.Tasks.Tasks
                 int pathEnd = value.IndexOf(';');
                 string path = value.Substring(0, pathEnd);
 
-                string normalized = FixCapitalization(projectDir, resXIn, path);
+                string normalized = FixCapitalization(projectDir, resXIn, resXOut, path);
                 if (normalized != null)
                     resource.Value = $"{normalized}{value.Substring(pathEnd)}";
             }
 
-            FileInfo resXOut = new FileInfo(Path.Combine(projectDir.FullName, ResXOut));
             resXOut.Directory.Create();
             doc.Save(resXOut.FullName);
             return true;
         }
 
-        string FixCapitalization(DirectoryInfo projectDir, FileInfo resXIn, string resource)
+        string FixCapitalization(DirectoryInfo projectDir, FileInfo resXIn, FileInfo resXOut, string resource)
         {
             try
             {
@@ -133,7 +138,7 @@ namespace ChaosBuild.CodeFormatter.Tasks.Tasks
                     current = element;
                 }
 
-                DirectoryInfo newResXDir = new FileInfo(Path.Combine(projectDir.FullName, ResXOut)).Directory;
+                DirectoryInfo newResXDir = resXOut.Directory;
                 string relativeFixed = RelativeTo(newResXDir, new FileInfo(current));
                 return ToResX(relativeFixed);
             }
